@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: int_order_promo_attribution
+    description: One row per order with campaign attribution and target-city scope.
+    columns:
+      - name: order_id
+        data_tests:
+          - not_null
+          - unique
+
+      - name: campaign_match_count
+        data_tests:
+          - not_null
+
+      - name: promo_attribution_status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - no_promo_code
+                  - no_campaign_match
+                  - multiple_campaign_matches
+                  - global_campaign
+                  - target_city_match
+                  - outside_target_city

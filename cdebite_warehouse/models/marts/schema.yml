@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: fct_orders
+    description: One row per CDEBite order, enriched with item, payment, refund, and commission summaries.
+    columns:
+      - name: order_id
+        description: Unique identifier for an order.
+        data_tests:
+          - not_null
+          - unique
+
+      - name: order_status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - cancelled
+                  - delivered
+                  - picked_up
+                  - placed
+                  - preparing
+
+  - name: fct_app_sessions
+    description: One row per non-null app session, with funnel event flags and timestamps.
+    columns:
+      - name: session_id
+        data_tests:
+          - not_null
+          - unique

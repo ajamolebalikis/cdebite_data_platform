@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: fct_order_profitability
+    description: Order economics with approved refunds and explicitly partial courier labor estimates.
+    columns:
+      - name: order_id
+        data_tests:
+          - not_null
+          - unique
+
+      - name: courier_labor_cost_status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - no_shift_match
+                  - multiple_shift_matches
+                  - missing_delivery_duration
+                  - estimated_from_matched_shift

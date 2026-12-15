@@ -1,0 +1,40 @@
+version: 2
+
+sources:
+  - name: postgres_raw
+    schema: main
+    meta:
+      external_location: "data/raw/postgres/cde_capstone_project/{name}/data.parquet"
+    tables:
+      - name: couriers
+      - name: order_items
+      - name: orders
+      - name: payments
+      - name: restaurants
+      - name: users
+
+  - name: s3_raw
+    schema: main
+    tables:
+      - name: app_events
+        config:
+          external_location: "read_parquet('data/raw/s3/cdebite/app_events/year=*/month=*/day=*/part-000.snappy.parquet', hive_partitioning=true)"
+      - name: driver_gps_pings
+        config:
+          external_location: "read_parquet('data/raw/s3/cdebite/driver_gps_pings/year=*/month=*/day=*/part-000.snappy.parquet', hive_partitioning=true)"
+
+  - name: google_sheets_raw
+    schema: main
+    tables:
+      - name: courier_shifts_incentives
+        config:
+          external_location: "data/raw/google_sheets/courier_shifts_incentives/Sheet1.parquet"
+      - name: marketing_campaigns_promos
+        config:
+          external_location: "data/raw/google_sheets/marketing_campaigns_promos/Sheet1.parquet"
+      - name: restaurant_commission_contracts
+        config:
+          external_location: "data/raw/google_sheets/restaurant_commission_contracts/Sheet1.parquet"
+      - name: support_refunds_disputes
+        config:
+          external_location: "data/raw/google_sheets/support_refunds_disputes/Sheet1.parquet"

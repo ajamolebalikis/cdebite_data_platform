@@ -1,0 +1,11 @@
+.env
+secrets/
+.aws/
+.dbt/
+.venv/
+.git/
+data/
+dev.duckdb
+cdebite_warehouse/dev.duckdb
+cdebite_warehouse/target/
+**/__pycache__/

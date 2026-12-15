@@ -1,0 +1,7 @@
+gspread==6.2.1
+python-dotenv==1.2.4
+boto3==1.44.22
+psycopg==3.3.10
+psycopg-binary==3.3.10
+pyarrow==26.0.1
+dbt-duckdb==1.11.1

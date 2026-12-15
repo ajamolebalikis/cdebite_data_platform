@@ -1,0 +1,21 @@
+services:
+  airflow:
+    build:
+      context: .
+      dockerfile: Dockerfile.airflow
+    image: cdebite-airflow:local
+    user: "1000:0"
+    command: standalone
+    env_file:
+      - .env
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      GOOGLE_APPLICATION_CREDENTIALS: /opt/airflow/project/secrets/google-service-account.json
+      DBT_PROFILES_DIR: /home/airflow/.dbt
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./:/opt/airflow/project
+      - ${HOME}/.aws:/home/airflow/.aws:ro
+      - ${HOME}/.dbt:/home/airflow/.dbt:ro

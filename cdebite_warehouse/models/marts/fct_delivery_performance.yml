@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: fct_delivery_performance
+    description: One row per order with order lifecycle timestamps and summarized courier GPS telemetry.
+    columns:
+      - name: order_id
+        data_tests:
+          - not_null
+          - unique
+
+      - name: gps_ping_count
+        data_tests:
+          - not_null
+
+      - name: repeated_receive_count
+        data_tests:
+          - not_null
