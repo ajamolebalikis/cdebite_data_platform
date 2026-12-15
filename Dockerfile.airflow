@@ -1,0 +1,13 @@
+FROM apache/airflow:3.4.1
+
+LABEL org.opencontainers.image.source="https://github.com/ajamolebalikis/cdebite_data_platform"
+
+COPY requirements.txt /tmp/requirements.txt
+
+RUN pip install --no-cache-dir \
+    "apache-airflow==${AIRFLOW_VERSION}" \
+    -r /tmp/requirements.txt
+
+COPY dags/ /opt/airflow/dags/
+COPY src/ /opt/airflow/project/src/
+COPY cdebite_warehouse/ /opt/airflow/project/cdebite_warehouse/
