@@ -8,10 +8,10 @@ with ping_records as (
         cast(order_id as varchar) as order_id,
         try_cast(ping_timestamp as timestamp) as ping_timestamp,
         try_cast(received_at as timestamp) as received_at,
-        try_cast(latitude as double) as latitude,
-        try_cast(longitude as double) as longitude,
-        try_cast(speed_kmh as double) as speed_kmh,
-        try_cast(accuracy_m as double) as accuracy_m,
+        try_cast(latitude as double precision) as latitude,
+        try_cast(longitude as double precision) as longitude,
+        try_cast(speed_kmh as double precision) as speed_kmh,
+        try_cast(accuracy_m as double precision) as accuracy_m,
         lower(trim(courier_status)) as courier_status
     from {{ ref('stg_driver_gps_pings') }}
 
@@ -49,7 +49,7 @@ select
         as first_delivered_ping_at,
     cast(
         avg(
-            date_diff('second', ping_timestamp, first_received_at)
+            {{ dbt.datediff("ping_timestamp", "first_received_at", 'second') }}
         )
         as decimal(18, 2)
     ) as avg_first_receive_lag_seconds,

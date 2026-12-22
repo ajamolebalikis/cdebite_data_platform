@@ -38,20 +38,16 @@ select
     g.avg_gps_accuracy_m,
 
     cast(
-        date_diff('second', o.picked_up_at, o.delivered_at) / 60.0
+        {{ dbt.datediff("o.picked_up_at", "o.delivered_at", 'second') }} / 60.0
         as decimal(18, 2)
     ) as pickup_to_order_delivery_minutes,
 
     cast(
-        date_diff('second', g.first_ping_at, g.first_delivered_ping_at) / 60.0
+        {{ dbt.datediff("g.first_ping_at", "g.first_delivered_ping_at", 'second') }} / 60.0
         as decimal(18, 2)
     ) as gps_observed_delivery_minutes,
 
-    date_diff(
-        'second',
-        g.first_delivered_ping_at,
-        o.delivered_at
-    ) as order_timestamp_minus_gps_delivered_seconds
+    {{ dbt.datediff("g.first_delivered_ping_at", "o.delivered_at", 'second') }} as order_timestamp_minus_gps_delivered_seconds
 
 from orders o
 left join gps g
