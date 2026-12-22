@@ -38,6 +38,12 @@ with DAG(
         cwd=PROJECT_DIR,
     )
 
+    upload_raw_to_s3 = BashOperator(
+    task_id="upload_raw_to_s3",
+    bash_command="python src/cdebite_pipeline/upload_raw_to_s3.py",
+    cwd=PROJECT_DIR,
+    )
+
     extract_google_sheets = BashOperator(
         task_id="extract_google_sheets",
         bash_command="python src/cdebite_pipeline/extract_google_sheets.py",
@@ -66,4 +72,5 @@ with DAG(
         extract_postgres,
         extract_s3,
         extract_google_sheets,
+        upload_raw_to_s3,
     ] >> dbt_build

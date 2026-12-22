@@ -8,11 +8,12 @@ terraform {
     }
   }
 
-  backend "s3" {
-    bucket       = "cdebite-unified-bucket"
-    key          = "terraform/state/cdebite-data-platform/dev/terraform.tfstate"
-    region       = "eu-central-1"
-    encrypt      = true
-    use_lockfile = true
-  }
+  backend "s3"  {
+  bucket       = "cdebite-unified-bucket"
+  key          = "terraform/state/cdebite-data-platform/dev/terraform.tfstate"
+  region       = "eu-central-1"
+  encrypt      = true
+  use_lockfile = true
+  profile      = "default"
+}
 }

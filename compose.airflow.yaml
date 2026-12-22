@@ -17,5 +17,5 @@ services:
     volumes:
       - ./dags:/opt/airflow/dags
       - ./:/opt/airflow/project
-      - ${HOME}/.aws:/home/airflow/.aws:ro
+      - ${HOME}/.aws:/home/airflow/.aws
       - ${HOME}/.dbt:/home/airflow/.dbt:ro

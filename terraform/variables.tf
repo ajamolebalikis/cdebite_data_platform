@@ -7,5 +7,5 @@ variable "aws_region" {
 variable "raw_bucket_name" {
   description = "Dedicated raw landing bucket; separate from the source Parquet bucket."
   type        = string
-  default     = "cdebite-raw-340752803932-eu-central-1"
+  default     = "cdebite-raw-054799275049-eu-central-1"
 }
