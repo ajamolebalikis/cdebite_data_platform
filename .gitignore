@@ -59,3 +59,4 @@ dev.duckdb
 *.tfplan
 **/__pycache__/
 **/target/
+*:Zone.Identifier
