@@ -95,7 +95,7 @@ def load() -> None:
         password=os.environ["REDSHIFT_PASSWORD"],
     )
     cursor = connection.cursor()
-    cursor.execute("CREATE SCHEMA IF NOT EXISTS raw")
+    cursor.execute("CREATE SCHEMA IF NOT EXISTS raw_data")
     connection.commit()
 
     for name, files in tables.items():
@@ -115,14 +115,14 @@ def load() -> None:
         columns = ", ".join(f'"{f.name.lower()}" {redshift_type(f.type)}' for f in schema)
         # One transaction: a failed COPY keeps the old table.
         # CASCADE also drops dependent dbt views; the next dbt build recreates them.
-        cursor.execute(f'DROP TABLE IF EXISTS raw."{name}" CASCADE')
-        cursor.execute(f'CREATE TABLE raw."{name}" ({columns})')
+        cursor.execute(f'DROP TABLE IF EXISTS raw_data."{name}" CASCADE')
+        cursor.execute(f'CREATE TABLE raw_data."{name}" ({columns})')
         cursor.execute(
-            f"COPY raw.\"{name}\" FROM 's3://{bucket}/{prefix}' "
+            f"COPY raw_data.\"{name}\" FROM 's3://{bucket}/{prefix}' "
             f"IAM_ROLE '{role}' FORMAT AS PARQUET REGION '{region}'"
         )
         connection.commit()
-        print(f"raw.{name}: loaded {len(files)} file(s)")
+        print(f"raw_data.{name}: loaded {len(files)} file(s)")
 
     connection.close()
 

@@ -2,7 +2,7 @@ version: 2
 
 sources:
   - name: postgres_raw
-    schema: "{{ 'raw' if target.type == 'redshift' else 'main' }}"
+    schema: "{{ 'raw_data' if target.type == 'redshift' else 'main' }}"
     meta:
       external_location: "data/raw/postgres/cde_capstone_project/{name}/data.parquet"
     tables:
@@ -14,7 +14,7 @@ sources:
       - name: users
 
   - name: s3_raw
-    schema: "{{ 'raw' if target.type == 'redshift' else 'main' }}"
+    schema: "{{ 'raw_data' if target.type == 'redshift' else 'main' }}"
     tables:
       - name: app_events
         config:
@@ -24,7 +24,7 @@ sources:
           external_location: "read_parquet('data/raw/s3/cdebite/driver_gps_pings/year=*/month=*/day=*/part-000.snappy.parquet', hive_partitioning=true)"
 
   - name: google_sheets_raw
-    schema: "{{ 'raw' if target.type == 'redshift' else 'main' }}"
+    schema: "{{ 'raw_data' if target.type == 'redshift' else 'main' }}"
     tables:
       - name: courier_shifts_incentives
         config:
