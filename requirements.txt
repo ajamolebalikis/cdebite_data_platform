@@ -5,3 +5,4 @@ psycopg==3.3.10
 psycopg-binary==3.3.10
 pyarrow==26.0.1
 dbt-duckdb==1.11.1
+dbt-redshift==1.11.2
